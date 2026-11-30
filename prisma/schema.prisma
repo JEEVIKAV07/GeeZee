@@ -1,0 +1,41 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum InquiryType {
+  CONTACT
+  CONSULTATION
+  QUOTE
+  PROJECT
+  TECHNICAL_DISCOVERY
+  TEAM_EXTENSION
+  PARTNERSHIP
+  CAREER
+}
+
+enum InquiryStatus {
+  NEW
+  REVIEWED
+  IN_PROGRESS
+  CLOSED
+}
+
+model Inquiry {
+  id        String        @id @default(cuid())
+  type      InquiryType
+  status    InquiryStatus @default(NEW)
+  name      String        @db.VarChar(120)
+  email     String        @db.VarChar(254)
+  message   String        @db.VarChar(5000)
+  metadata  Json?
+  createdAt DateTime      @default(now())
+  updatedAt DateTime      @updatedAt
+
+  @@index([type, status, createdAt])
+  @@index([email, createdAt])
+}
